@@ -2,7 +2,7 @@
 
 Pops up a card after each touchdown with a grade, landing rate, peak G, bounces, speed, pitch, bank and crab angle. Limits change with the aircraft you are flying.
 
-**Status:** 0.1.1, not yet tested in X-Plane.
+**Status:** 0.1.1, working in X-Plane 12.4.4 on Windows with XPPython3 4.8.0.
 
 ## Install
 
