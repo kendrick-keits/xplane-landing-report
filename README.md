@@ -38,7 +38,3 @@ Wing areas in `WING_AREA` were entered from general knowledge and should be chec
 
 Edit the top of `PI_LandingReport.py`. `UI_SCALE` makes the card bigger and `SHOW_SECONDS` sets how long it stays up.
 
-```
-git tag -a v0.2.0 -m "v0.2.0"
-git push origin main --tags
-```
