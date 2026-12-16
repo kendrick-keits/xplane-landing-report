@@ -25,7 +25,7 @@ from datetime import datetime
 import imgui
 from XPPython3 import xp, xp_imgui
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 # ---------------------------------------------------------------- settings --
 UI_SCALE = 1.0          # 1.25 or 1.5 makes the whole card bigger
@@ -111,7 +111,7 @@ AIRCRAFT_REFS = {
     "max_kg": "sim/aircraft/weight/acf_m_max",
     "helicopter": "sim/aircraft2/metadata/is_helicopter",
     "glider": "sim/aircraft2/metadata/is_glider",
-    "fighter": "sim/aircraft2/metadata/is_fighter",
+    "military": "sim/aircraft2/metadata/is_military",
 }
 
 
@@ -127,14 +127,14 @@ def aircraft_profile(icao, max_kg, flags):
     elif "glider" in flags:
         name, limit, rule = "Glider", 1.77 * MPS_TO_FPM, "CS 22.473"
         g_limit = GLIDER_G_LIMIT
-    elif "fighter" in flags:
-        name, limit, rule = "Fighter", 10 * FPS, "10 ft/s, land-based"
     elif max_kg <= 5670:        # 12,500 lb
         area = WING_AREA.get(icao)
         fps = 4.4 * (max_kg * KG_TO_LB / area) ** 0.25 if area else 7
         limit = min(max(fps, 7), 10) * FPS
         name, rule = "Light aircraft", "14 CFR 23.473"
         g_limit = LIGHT_G_LIMIT
+    elif "military" in flags:
+        name, limit, rule = "Military", 10 * FPS, "10 ft/s, land-based"
     else:
         limit, rule = 10 * FPS, "14 CFR 25.473"
         name = ("Regional / business" if max_kg <= 45000 else
@@ -513,7 +513,7 @@ class PythonInterface:      # XPPython3 looks for exactly this name
         icao = (xp.getDatas(refs["icao"]) or "") if refs["icao"] else ""
         icao = icao.split("\0")[0].strip().upper()
         max_kg = xp.getDataf(refs["max_kg"]) if refs["max_kg"] else 0
-        flags = [k for k in ("helicopter", "glider", "fighter")
+        flags = [k for k in ("helicopter", "glider", "military")
                  if refs[k] and xp.getDatai(refs[k])]
         return aircraft_profile(icao, max_kg, flags)
 

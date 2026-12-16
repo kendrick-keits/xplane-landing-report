@@ -2,7 +2,7 @@
 
 Pops up a card after each touchdown with a grade, landing rate, peak G, bounces, speed, pitch, bank and crab angle. Limits change with the aircraft you are flying.
 
-**Status:** 0.1.0, not yet tested in X-Plane.
+**Status:** 0.1.1, not yet tested in X-Plane.
 
 ## Install
 
@@ -25,7 +25,7 @@ An F means the descent rate went past what the landing gear is designed for:
 | Light aircraft | 420 to 600 fpm, from weight and wing area | 14 CFR 23.473 (pre-2017) |
 | Helicopter | 501 fpm | 14 CFR 27.725 (13 inch drop) |
 | Glider | 348 fpm | CS 22.473 |
-| Land-based fighter | 600 fpm | 10 ft/s, assumed |
+| Land-based military | 600 fpm | 10 ft/s, assumed |
 | Carrier jet | 1,473 fpm | US Navy design figure, secondhand |
 
 An A means at or below the average real touchdown for the A320 and 737 families, taken secondhand from FAA camera surveys. Other types use 20% of the limit. The B and C lines are 40% and 60% of the limit.
