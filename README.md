@@ -38,12 +38,6 @@ Wing areas in `WING_AREA` were entered from general knowledge and should be chec
 
 Edit the top of `PI_LandingReport.py`. `UI_SCALE` makes the card bigger and `SHOW_SECONDS` sets how long it stays up.
 
-## Releasing a version
-
-1. Update `__version__` in `PI_LandingReport.py`.
-2. Add the changes to `CHANGELOG.md`.
-3. Commit, then tag and push:
-
 ```
 git tag -a v0.2.0 -m "v0.2.0"
 git push origin main --tags
